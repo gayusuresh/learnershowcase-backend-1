@@ -1,0 +1,14 @@
+import { Router } from "express";
+import { auth } from "../middleware/auth.js";
+import { resolveSection } from "../middleware/common.js";
+import * as c from "../controllers/contentController.js";
+import { signature } from "../controllers/uploadController.js";
+const router = Router();
+router.param("type", resolveSection);
+router.use(auth("admin", "coordinator"));
+router.get("/upload-signature", signature);
+router.get("/:type", c.listAdmin);
+router.post("/:type", c.createItem);
+router.put("/:type/:id", auth("admin"), c.updateItem);
+router.delete("/:type/:id", auth("admin"), c.deleteItem);
+export default router;
